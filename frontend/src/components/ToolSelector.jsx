@@ -27,9 +27,27 @@ const ToolSelector = ({ selectedTools, onToolToggle, activeTab, setActiveTab }) 
           premium: true
         },
         {
+          id: 'google-scholar',
+          name: 'Google Scholar',
+          description: 'Academic paper search with citations',
+          premium: true
+        },
+        {
           id: 'web-search',
           name: 'Web Search',
           description: 'Enhanced web research capabilities',
+          premium: false
+        },
+        {
+          id: 'link-analyzer',
+          name: 'Link Analyzer',
+          description: 'Analyze any website or document from URL',
+          premium: true
+        },
+        {
+          id: 'arxiv-search',
+          name: 'arXiv Search',
+          description: 'Search scientific preprints and papers',
           premium: false
         }
       ]
