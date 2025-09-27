@@ -237,7 +237,7 @@ const ToolSelector = ({ selectedTools, onToolToggle, activeTab, setActiveTab }) 
   return (
     <div className="border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-5 h-auto p-1">
+        <TabsList className="grid w-full grid-cols-6 h-auto p-1">
           {Object.entries(toolCategories).map(([key, category]) => (
             <TabsTrigger
               key={key}
