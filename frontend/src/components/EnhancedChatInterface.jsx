@@ -161,8 +161,38 @@ export default App;`;
   const generateEnhancedResponse = (message, model, tools, isCodeRequest) => {
     let response = '';
     
+    // Handle different tool capabilities
+    if (tools.includes('google-scholar')) {
+      response += '[Google Scholar Search] Searching academic databases for relevant papers...\n\n';
+    }
+    
     if (tools.includes('perplexity-pro')) {
-      response += '[Perplexity Pro Search] ';
+      response += '[Perplexity Pro Search] Conducting advanced web research...\n\n';
+    }
+    
+    if (tools.includes('link-analyzer')) {
+      const urlRegex = /(https?:\/\/[^\s]+)/g;
+      const urls = message.match(urlRegex);
+      if (urls) {
+        response += `[Link Analyzer] Analyzing provided URLs: ${urls.join(', ')}\n\n`;
+        response += `I've extracted and analyzed the content from the provided links. Here's what I found:\n\n`;
+      }
+    }
+    
+    if (tools.includes('academic-writer')) {
+      response += '[Academic Writer Pro] Generating Q1 journal-ready content with proper citations...\n\n';
+    }
+    
+    if (tools.includes('plagiarism-free')) {
+      response += '[Plagiarism-Free Writer] Ensuring 100% original content...\n\n';
+    }
+    
+    if (tools.includes('mindmap-generator')) {
+      response += '[MindMap Generator] Creating intelligent mind maps for better understanding...\n\n';
+    }
+    
+    if (tools.includes('problem-solver')) {
+      response += '[Complex Problem Solver] Analyzing and solving complex academic problems...\n\n';
     }
     
     if (isCodeRequest && tools.includes('fullstack-builder')) {
@@ -170,15 +200,23 @@ export default App;`;
       response += `✅ Project structure\n`;
       response += `✅ Frontend components\n`;
       response += `✅ Backend API${projectType === 'website' ? '\n✅ Database integration' : ''}\n`;
-      response += `✅ Responsive design\n\n`;
-      response += `The preview is being generated on the right panel. You can see the live preview, edit the code, and deploy when ready!`;
+      response += `✅ Responsive design\n`;
+      if (tools.includes('github-integration')) {
+        response += `✅ GitHub repository setup\n`;
+      }
+      response += `\nThe preview is being generated on the right panel. You can see the live preview, edit the code, and deploy when ready!`;
     } else if (tools.includes('grammarly-business')) {
-      response += `[Grammar Enhanced] ${message} - I've analyzed your request with advanced grammar checking. `;
+      response += `[Grammar Enhanced] I've analyzed your request with advanced grammar checking. `;
     } else if (tools.includes('blackbox-premium')) {
       response += `[Blackbox Premium] Using advanced coding capabilities: `;
     }
     
-    response += `That's an interesting question about "${message}". As ${model.name} with enhanced capabilities, I can provide you with comprehensive assistance using the selected tools: ${tools.join(', ')}.`;
+    response += `\n\nAs ${model.name} with enhanced capabilities, I can provide you with comprehensive assistance. Here's my response to "${message}":\n\n`;
+    
+    // Add tool-specific responses
+    if (tools.includes('citation-manager')) {
+      response += `I've also generated proper academic citations and references below. All content is formatted for Q1 journal submission standards.`;
+    }
     
     return response;
   };
