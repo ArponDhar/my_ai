@@ -197,6 +197,17 @@ const ChatArea = ({
       {/* Input Area */}
       <div className="border-t border-gray-200 dark:border-gray-700 p-4">
         <div className="max-w-4xl mx-auto">
+          {/* File Upload Section */}
+          {FileUploadComponent && (
+            <div className="mb-4">
+              <FileUploadComponent
+                onFilesSelected={onFilesSelected}
+                uploadedFiles={uploadedFiles}
+                onRemoveFile={onRemoveFile}
+              />
+            </div>
+          )}
+          
           <div className="flex gap-3 items-end">
             <div className="flex-1 relative">
               <Textarea
@@ -204,7 +215,7 @@ const ChatArea = ({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Ask me anything... (Research capabilities enabled)"
+                placeholder={`Ask me anything... (${selectedTools.length > 0 ? selectedTools.length + ' premium tools active' : 'Standard mode'})`}
                 className="min-h-[60px] max-h-32 resize-none pr-12 bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700"
                 disabled={isResearching}
               />
@@ -219,7 +230,7 @@ const ChatArea = ({
           </div>
           
           <div className="mt-2 text-xs text-gray-500 dark:text-gray-400 text-center">
-            Powered by {selectedModel.name} • Research capabilities enabled
+            Powered by {selectedModel.name} • {selectedTools.length > 0 ? `${selectedTools.length} premium tools active` : 'Standard mode'}
           </div>
         </div>
       </div>
