@@ -57,9 +57,27 @@ const ToolSelector = ({ selectedTools, onToolToggle, activeTab, setActiveTab }) 
       label: 'Writing',
       tools: [
         {
+          id: 'academic-writer',
+          name: 'Academic Writer Pro',
+          description: 'Q1 journal & conference paper writing',
+          premium: true
+        },
+        {
           id: 'grammarly-business',
           name: 'Grammarly Business',
           description: 'Advanced grammar and style checking',
+          premium: true
+        },
+        {
+          id: 'plagiarism-free',
+          name: 'Plagiarism-Free Writer',
+          description: 'Generate original academic content',
+          premium: true
+        },
+        {
+          id: 'citation-manager',
+          name: 'Citation Manager',
+          description: 'Auto-generate proper citations & references',
           premium: true
         },
         {
@@ -78,6 +96,12 @@ const ToolSelector = ({ selectedTools, onToolToggle, activeTab, setActiveTab }) 
           id: 'zero-gpt',
           name: 'Zero GPT Pro',
           description: 'Advanced AI detection bypass',
+          premium: true
+        },
+        {
+          id: 'overleaf-latex',
+          name: 'Overleaf LaTeX',
+          description: 'Professional LaTeX document creation',
           premium: true
         }
       ]
