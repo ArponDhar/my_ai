@@ -17,7 +17,12 @@ const ChatArea = ({
   onSendMessage, 
   isResearching,
   sidebarOpen,
-  onToggleSidebar
+  onToggleSidebar,
+  selectedTools = [],
+  FileUploadComponent,
+  uploadedFiles = [],
+  onFilesSelected,
+  onRemoveFile
 }) => {
   const [message, setMessage] = useState('');
   const [isTyping, setIsTyping] = useState(false);
