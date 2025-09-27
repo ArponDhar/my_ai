@@ -290,23 +290,54 @@ export default App;`;
         />
         
         {/* Chat and Preview Layout */}
-        <div className="flex-1 flex overflow-hidden">
-          {/* Chat Area */}
-          <div className={`flex-1 flex flex-col ${previewOpen ? 'max-w-[60%]' : ''}`}>
-            <ChatArea 
-              conversation={activeConversation}
-              selectedModel={selectedModel}
-              onSendMessage={handleSendMessage}
-              isResearching={isResearching}
-              sidebarOpen={sidebarOpen}
-              onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
-              selectedTools={selectedTools}
-              FileUploadComponent={FileUpload}
-              uploadedFiles={uploadedFiles}
-              onFilesSelected={handleFilesSelected}
-              onRemoveFile={handleRemoveFile}
-            />
+        <div className="flex-1 flex flex-col overflow-hidden">
+          <div className="flex-1 flex overflow-hidden">
+            {/* Chat Area */}
+            <div className={`flex-1 flex flex-col ${previewOpen ? 'max-w-[60%]' : ''}`}>
+              <ChatArea 
+                conversation={activeConversation}
+                selectedModel={selectedModel}
+                onSendMessage={handleSendMessage}
+                isResearching={isResearching}
+                sidebarOpen={sidebarOpen}
+                onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+                selectedTools={selectedTools}
+                FileUploadComponent={FileUpload}
+                uploadedFiles={uploadedFiles}
+                onFilesSelected={handleFilesSelected}
+                onRemoveFile={handleRemoveFile}
+              />
+            </div>
+            
+            {/* Code Preview Panel */}
+            {previewOpen && (
+              <div className="w-[40%] min-w-[400px] relative">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setPreviewOpen(false)}
+                  className="absolute top-2 right-2 z-10 bg-white dark:bg-gray-800 shadow-md"
+                >
+                  <EyeSlashIcon className="w-4 h-4" />
+                </Button>
+                <CodePreview 
+                  generatedCode={generatedCode}
+                  projectType={projectType}
+                  isGenerating={isGeneratingCode}
+                  onDownload={() => console.log('Download code')}
+                  onDeploy={() => console.log('Deploy project')}
+                />
+              </div>
+            )}
           </div>
+          
+          {/* Academic Features Panel */}
+          <AcademicFeatures 
+            selectedTools={selectedTools}
+            content={activeConversation?.messages}
+            onGenerate={(type) => console.log('Generate', type)}
+          />
+        </div>
           
           {/* Code Preview Panel */}
           {previewOpen && (
