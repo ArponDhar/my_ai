@@ -171,6 +171,12 @@ const ToolSelector = ({ selectedTools, onToolToggle, activeTab, setActiveTab }) 
           premium: true
         },
         {
+          id: 'github-integration',
+          name: 'GitHub Integration',
+          description: 'Save, fork, and manage code repositories',
+          premium: true
+        },
+        {
           id: 'ui-generator',
           name: 'UI Generator',
           description: 'Generate responsive interfaces',
@@ -181,6 +187,48 @@ const ToolSelector = ({ selectedTools, onToolToggle, activeTab, setActiveTab }) 
           name: 'API Builder',
           description: 'Create REST APIs automatically',
           premium: false
+        },
+        {
+          id: 'deployment-assistant',
+          name: 'Deployment Assistant',
+          description: 'Deploy apps to cloud platforms',
+          premium: true
+        }
+      ]
+    },
+    education: {
+      icon: <SparklesIcon className="w-5 h-5" />,
+      label: 'Education',
+      tools: [
+        {
+          id: 'mindmap-generator',
+          name: 'MindMap Generator',
+          description: 'Create intelligent mind maps',
+          premium: true
+        },
+        {
+          id: 'flashcard-maker',
+          name: 'Flashcard Maker',
+          description: 'Generate study flashcards',
+          premium: true
+        },
+        {
+          id: 'problem-solver',
+          name: 'Complex Problem Solver',
+          description: 'Solve any complex academic problem',
+          premium: true
+        },
+        {
+          id: 'subject-tutor',
+          name: 'Subject Tutor',
+          description: 'Expert tutoring in any subject',
+          premium: false
+        },
+        {
+          id: 'exam-prep',
+          name: 'Exam Preparation',
+          description: 'Comprehensive exam preparation',
+          premium: true
         }
       ]
     }
