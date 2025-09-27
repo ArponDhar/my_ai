@@ -338,28 +338,6 @@ export default App;`;
             onGenerate={(type) => console.log('Generate', type)}
           />
         </div>
-          
-          {/* Code Preview Panel */}
-          {previewOpen && (
-            <div className="w-[40%] min-w-[400px] relative">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setPreviewOpen(false)}
-                className="absolute top-2 right-2 z-10 bg-white dark:bg-gray-800 shadow-md"
-              >
-                <EyeSlashIcon className="w-4 h-4" />
-              </Button>
-              <CodePreview 
-                generatedCode={generatedCode}
-                projectType={projectType}
-                isGenerating={isGeneratingCode}
-                onDownload={() => console.log('Download code')}
-                onDeploy={() => console.log('Deploy project')}
-              />
-            </div>
-          )}
-        </div>
       </div>
       
       {/* Preview Toggle (when closed) */}
