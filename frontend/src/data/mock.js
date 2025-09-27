@@ -113,15 +113,16 @@ export const mockModels = [
 export const mockConversations = [
   {
     id: '1',
-    title: 'Welcome Chat',
+    title: 'Welcome to Enhanced AI',
     createdAt: new Date().toISOString(),
     messages: [
       {
         id: '1',
-        content: 'Hello! How can I help you today?',
+        content: 'Hello! I\'m your enhanced AI assistant with access to premium tools like Perplexity Pro, Grammarly Business, Midjourney Premium, Blackbox Premium, and full-stack development capabilities. I can help you create websites, mobile apps, generate images, write content, and much more. What would you like to build today?',
         sender: 'ai',
         timestamp: new Date().toISOString(),
         model: 'OpenAI GPT-4o-mini',
+        tools: ['perplexity-pro'],
         hasResearch: false
       }
     ]
