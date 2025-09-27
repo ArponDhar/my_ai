@@ -128,12 +128,12 @@ const Sidebar = ({
         
         <ScrollArea className="flex-1 px-2">
           <div className="space-y-2 pb-4">
-            {conversations.map((conversation) => (
+            {(conversations || []).map((conversation) => (
               <div
-                key={conversation.id}
-                onClick={() => onSelectConversation(conversation.id)}
+                key={conversation?.id || Math.random()}
+                onClick={() => onSelectConversation(conversation?.id)}
                 className={`group flex items-center gap-3 p-3 mx-2 rounded-lg cursor-pointer transition-colors ${
-                  activeConversationId === conversation.id
+                  activeConversationId === conversation?.id
                     ? 'bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800'
                     : 'hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
@@ -141,10 +141,10 @@ const Sidebar = ({
                 <ChatBubbleLeftIcon className="w-4 h-4 text-gray-400 dark:text-gray-500 flex-shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
-                    {conversation.title}
+                    {conversation?.title || 'Untitled Chat'}
                   </p>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {conversation.messages.length} messages
+                    {(conversation?.messages || []).length} messages
                   </p>
                 </div>
                 <Button
@@ -152,7 +152,7 @@ const Sidebar = ({
                   size="sm"
                   onClick={(e) => {
                     e.stopPropagation();
-                    onDeleteConversation(conversation.id);
+                    onDeleteConversation(conversation?.id);
                   }}
                   className="opacity-0 group-hover:opacity-100 transition-opacity p-1"
                 >
