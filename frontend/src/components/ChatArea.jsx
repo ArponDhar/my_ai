@@ -101,8 +101,17 @@ const ChatArea = ({
         </div>
         
         <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-          <MagnifyingGlassIcon className="w-4 h-4" />
-          <span>Research enabled</span>
+          {selectedTools.length > 0 ? (
+            <>
+              <MagnifyingGlassIcon className="w-4 h-4" />
+              <span>{selectedTools.length} tools active</span>
+            </>
+          ) : (
+            <>
+              <MagnifyingGlassIcon className="w-4 h-4" />
+              <span>Standard mode</span>
+            </>
+          )}
         </div>
       </div>
 
