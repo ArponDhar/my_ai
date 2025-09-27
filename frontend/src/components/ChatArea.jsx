@@ -8,7 +8,11 @@ import {
   Bars3Icon,
   UserIcon,
   CpuChipIcon,
-  MagnifyingGlassIcon
+  MagnifyingGlassIcon,
+  PhotoIcon,
+  VideoCameraIcon,
+  SpeakerWaveIcon,
+  DocumentIcon
 } from '@heroicons/react/24/outline';
 
 const ChatArea = ({ 
