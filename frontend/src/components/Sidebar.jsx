@@ -85,27 +85,28 @@ const Sidebar = ({
             </SelectTrigger>
             <SelectContent className="max-h-80">
               {visibleModels.map((model) => (
-                <SelectItem key={model.id} value={model.id}>
+                <SelectItem key={model?.id || Math.random()} value={model?.id || ''}>
                   <div className="flex items-center justify-between w-full">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-medium">{model.name}</span>
-                        {model.isNew && <Badge variant="secondary" className="text-xs">NEW</Badge>}
-                        {model.isPreview && <Badge variant="outline" className="text-xs">Preview</Badge>}
+                        <span className="font-medium">{model?.name || 'Unknown Model'}</span>
+                        {model?.isNew && <Badge variant="secondary" className="text-xs">NEW</Badge>}
+                        {model?.isPreview && <Badge variant="outline" className="text-xs">Preview</Badge>}
+                        {model?.isPremium && <Badge variant="secondary" className="text-xs bg-gradient-to-r from-purple-500 to-pink-500 text-white">PREMIUM</Badge>}
                       </div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">{model.description}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{model?.description || 'No description'}</p>
                     </div>
                   </div>
                 </SelectItem>
               ))}
-              {!showAllModels && models.length > 8 && (
+              {!showAllModels && (models || []).length > 8 && (
                 <SelectItem value="show-more" onSelect={(e) => {
                   e.preventDefault();
                   setShowAllModels(true);
                 }}>
                   <div className="flex items-center gap-2 text-blue-600">
                     <ChevronDownIcon className="w-4 h-4" />
-                    Show {models.length - 8} more models
+                    Show {(models || []).length - 8} more models
                   </div>
                 </SelectItem>
               )}
