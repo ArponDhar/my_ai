@@ -28,7 +28,7 @@ const Sidebar = ({
 }) => {
   const [showAllModels, setShowAllModels] = useState(false);
   
-  const visibleModels = showAllModels ? models : models.slice(0, 8);
+  const visibleModels = showAllModels ? (models || []) : (models || []).slice(0, 8);
 
   if (!isOpen) {
     return (
