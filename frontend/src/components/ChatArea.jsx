@@ -149,16 +149,33 @@ const ChatArea = ({
                     ? 'bg-blue-600 text-white rounded-2xl rounded-br-md p-4'
                     : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-2xl rounded-bl-md p-4'
                 }`}>
-                  {msg.sender === 'ai' && msg.hasResearch && (
+                  {msg.sender === 'ai' && (msg.hasResearch || msg.tools?.length > 0) && (
                     <div className="flex items-center gap-2 mb-2 text-sm text-blue-600 dark:text-blue-400">
                       <MagnifyingGlassIcon className="w-4 h-4" />
-                      <span>Research conducted</span>
+                      <span>{msg.hasResearch ? 'Research conducted' : `${msg.tools?.length || 0} tools used`}</span>
                     </div>
                   )}
+                  
+                  {/* File attachments */}
+                  {msg.files && msg.files.length > 0 && (
+                    <div className="mb-3 flex flex-wrap gap-2">
+                      {msg.files.map((file, index) => (
+                        <div key={index} className="flex items-center gap-2 bg-black bg-opacity-20 rounded px-2 py-1 text-xs">
+                          {file.type.startsWith('image/') && <PhotoIcon className="w-3 h-3" />}
+                          {file.type.startsWith('video/') && <VideoCameraIcon className="w-3 h-3" />}
+                          {file.type.startsWith('audio/') && <SpeakerWaveIcon className="w-3 h-3" />}
+                          {!file.type.startsWith('image/') && !file.type.startsWith('video/') && !file.type.startsWith('audio/') && <DocumentIcon className="w-3 h-3" />}
+                          <span className="truncate max-w-24">{file.name}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  
                   <div className="whitespace-pre-wrap">{msg.content}</div>
+                  
                   {msg.sender === 'ai' && (
                     <div className="mt-2 text-xs opacity-70">
-                      {msg.model}
+                      {msg.model}{msg.tools && msg.tools.length > 0 && ` • ${msg.tools.length} tools`}
                     </div>
                   )}
                 </div>
