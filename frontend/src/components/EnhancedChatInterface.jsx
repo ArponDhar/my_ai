@@ -4,6 +4,7 @@ import ChatArea from './ChatArea';
 import ToolSelector from './ToolSelector';
 import CodePreview from './CodePreview';
 import FileUpload from './FileUpload';
+import AcademicFeatures from './AcademicFeatures';
 import { mockModels, mockConversations } from '../data/mock';
 import { Button } from './ui/button';
 import { 
